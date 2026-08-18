@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const togglePw = document.getElementById('togglePw');
   const pw = document.getElementById('password');
   const role = document.getElementById('role');
+  const forgotPwWrap = document.getElementById('forgotPwWrap');
   const hasForm = form && errorBox && tabLogin && tabRegister && title && sub && btn && togglePw && pw;
   let mode = 'login';
 
@@ -97,6 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
       tabLogin.classList.toggle('active', m === 'login');
       tabRegister.classList.toggle('active', m === 'register');
       [groupName, groupPhone, groupLang, groupRole].forEach(g => { g.style.display = m === 'register' ? 'block' : 'none'; });
+      if (forgotPwWrap) forgotPwWrap.style.display = m === 'login' ? 'block' : 'none';
       pw.autocomplete = m === 'login' ? 'current-password' : 'new-password';
       if (m === 'login') {
         title.textContent = t('auth_welcome');
@@ -175,7 +177,13 @@ document.addEventListener('DOMContentLoaded', () => {
         data = await api('/login', { method: 'POST', body: JSON.stringify({ email, password }) });
       } else {
         const name = document.getElementById('name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const lang = document.getElementById('lang').value;
+        const roleVal = role.value;
         if (!name) { showError(t('error_name')); btn.disabled = false; btn.textContent = t('auth_register_btn'); return; }
+        if (!phone) { showError(getLang() === 'fr' ? 'Veuillez entrer votre numero de telephone' : 'Please enter your phone number'); btn.disabled = false; btn.textContent = t('auth_register_btn'); return; }
+        if (!lang) { showError(getLang() === 'fr' ? 'Veuillez selectionner une langue' : 'Please select a language'); btn.disabled = false; btn.textContent = t('auth_register_btn'); return; }
+        if (!roleVal) { showError(getLang() === 'fr' ? 'Veuillez selectionner votre role' : 'Please select your role'); btn.disabled = false; btn.textContent = t('auth_register_btn'); return; }
         if (password.length < 8) { showError(t('error_pw_length')); btn.disabled = false; btn.textContent = t('auth_register_btn'); return; }
         data = await api('/register', {
           method: 'POST',
@@ -183,9 +191,9 @@ document.addEventListener('DOMContentLoaded', () => {
             name,
             email,
             password,
-            phone: document.getElementById('phone').value.trim() || null,
-            language: document.getElementById('lang').value || 'en',
-            role: role.value
+            phone,
+            language: lang,
+            role: roleVal
           })
         });
       }

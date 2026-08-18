@@ -34,7 +34,10 @@ const I18N = {
     prof_notif_title: 'Notifications', prof_notif_sub: 'Alerts and updates.', prof_resources_title: 'Clinical Resources', prof_resources_sub: 'Guidance and tools to support your practice on Ruhuka.', prof_profile_title: 'Profile', prof_profile_sub: 'Manage your professional information.',
     breathe_inhale: 'Inhale', breathe_hold: 'Hold', breathe_exhale: 'Exhale',
     lang_en: 'EN', lang_fr: 'FR',
-    verify_title: 'Verify your email', verify_sub: 'Enter the 6-digit code we sent to your email.', verify_code_label: 'Verification code', verify_btn: 'Verify', verify_no_code: "Didn't receive the code?", verify_resend: 'Resend code', verify_back: 'Back to sign in'
+    verify_title: 'Verify your email', verify_sub: 'Enter the 6-digit code we sent to your email.', verify_code_label: 'Verification code', verify_btn: 'Verify', verify_no_code: "Didn't receive the code?", verify_resend: 'Resend code', verify_back: 'Back to sign in',
+    auth_forgot_pw: 'Forgot password?',
+    forgot_title: 'Forgot password?', forgot_sub: "Enter your email and we'll send you a reset code.", forgot_btn: 'Send reset code', forgot_back: 'Back to sign in',
+    reset_title: 'Reset your password', reset_sub: 'Enter the code from your email and your new password.', reset_code_label: 'Reset code', reset_new_pw: 'New password', reset_btn: 'Reset password',
   },
   fr: {
     nav_home: 'Accueil', nav_how: 'Comment ca marche', nav_coming: 'Bientot', nav_partner: 'Partenariat', nav_signin: 'Se connecter', nav_dashboard: 'Tableau de bord', nav_logout: 'Deconnexion',
@@ -66,7 +69,10 @@ const I18N = {
     prof_notif_title: 'Notifications', prof_notif_sub: 'Alertes et mises a jour.', prof_resources_title: 'Ressources cliniques', prof_resources_sub: 'Guide et outils pour soutenir votre pratique sur Ruhuka.', prof_profile_title: 'Profil', prof_profile_sub: 'Gerez vos informations professionnelles.',
     breathe_inhale: 'Inspirez', breathe_hold: 'Retenez', breathe_exhale: 'Expirez',
     lang_en: 'EN', lang_fr: 'FR',
-    verify_title: 'Verifiez votre email', verify_sub: 'Entrez le code a 6 chiffres que nous avons envoye a votre email.', verify_code_label: 'Code de verification', verify_btn: 'Verifier', verify_no_code: 'Vous n\'avez pas recu le code?', verify_resend: 'Renvoyer le code', verify_back: 'Retour a la connexion'
+    verify_title: 'Verifiez votre email', verify_sub: 'Entrez le code a 6 chiffres que nous avons envoye a votre email.', verify_code_label: 'Code de verification', verify_btn: 'Verifier', verify_no_code: 'Vous n\'avez pas recu le code?', verify_resend: 'Renvoyer le code', verify_back: 'Retour a la connexion',
+    auth_forgot_pw: 'Mot de passe oublie?',
+    forgot_title: 'Mot de passe oublie?', forgot_sub: 'Entrez votre email et nous vous enverrons un code de reinitialisation.', forgot_btn: 'Envoyer le code', forgot_back: 'Retour a la connexion',
+    reset_title: 'Reinitialisez votre mot de passe', reset_sub: 'Entrez le code de votre email et votre nouveau mot de passe.', reset_code_label: 'Code de reinitialisation', reset_new_pw: 'Nouveau mot de passe', reset_btn: 'Reinitialiser le mot de passe',
   }
 };
 

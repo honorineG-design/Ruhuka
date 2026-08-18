@@ -604,6 +604,20 @@ app.post('/api/notifications/:id/read', authRequired, requireRole('professional'
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
+app.post('/api/admin/verify-email', async (req, res) => {
+  const { email } = req.body;
+  if (!email) return res.status(400).json({ error: 'Missing email' });
+  try {
+    const { rows } = await pool.query('SELECT id, verified FROM users WHERE email = $1', [String(email).toLowerCase()]);
+    if (rows.length === 0) return res.status(404).json({ error: 'User not found' });
+    await pool.query('UPDATE users SET verified = 1 WHERE id = $1', [rows[0].id]);
+    const { rows: full } = await pool.query('SELECT * FROM users WHERE id = $1', [rows[0].id]);
+    const u = full[0];
+    const pub = { id: u.id, name: u.name, email: u.email, role: u.role, phone: u.phone, language: u.language, avatar: u.avatar, assigned_professional_id: u.assigned_professional_id, assigned_professional_name: u.assigned_professional_name, verified: 1, created_at: u.created_at };
+    res.json({ user: pub, token: sign(pub) });
+  } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
 app.get('/api/crisis-resources', (req, res) => {
   res.json({
     emergency: '112',
