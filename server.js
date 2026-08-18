@@ -202,22 +202,12 @@ app.post('/api/register', async (req, res) => {
     if (existing.length > 0) return res.status(409).json({ error: 'Email already registered' });
     const id = uuidv4();
     const password_hash = await bcrypt.hash(String(password), 10);
-    const verified = resend ? 0 : 1;
     await pool.query(
       'INSERT INTO users (id, email, password_hash, name, role, phone, language, verified, created_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)',
-      [id, String(email).toLowerCase(), password_hash, String(name).trim(), role, phone || null, language || 'en', verified, now()]
+      [id, String(email).toLowerCase(), password_hash, String(name).trim(), role, phone || null, language || 'en', 1, now()]
     );
-    if (resend) {
-      const code = await createVerificationCode(id, 'verify_email');
-      const verifyUrl = APP_URL + '/verify.html?code=' + code + '&email=' + encodeURIComponent(String(email).toLowerCase());
-      await sendEmail(
-        String(email).toLowerCase(),
-        'Verify your Ruhuka account',
-        '<div style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:32px;"><h2 style="color:#1a9a82;">Welcome to Ruhuka</h2><p>Hi ' + String(name).trim() + ',</p><p>Your verification code is:</p><div style="font-size:32px;font-weight:bold;letter-spacing:8px;text-align:center;padding:20px;background:#f0fdf8;border-radius:12px;color:#1a9a82;margin:20px 0;">' + code + '</div><p style="color:#666;font-size:13px;">This code expires in 15 minutes. Or click the link below:</p><a href="' + verifyUrl + '" style="display:inline-block;padding:12px 24px;background:#1a9a82;color:#fff;text-decoration:none;border-radius:8px;margin-top:8px;">Verify Email</a><p style="color:#999;font-size:12px;margin-top:24px;">If you did not create an account, ignore this email.</p></div>'
-      );
-    }
     const { rows } = await pool.query(`SELECT ${PUB} FROM users WHERE id = $1`, [id]);
-    res.status(201).json({ user: rows[0], token: sign(rows[0]), verificationRequired: verified === 0 });
+    res.status(201).json({ user: rows[0], token: sign(rows[0]) });
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
@@ -230,9 +220,6 @@ app.post('/api/login', async (req, res) => {
     if (!user) return res.status(401).json({ error: 'Invalid credentials' });
     const valid = await bcrypt.compare(String(password), user.password_hash);
     if (!valid) return res.status(401).json({ error: 'Invalid credentials' });
-    if (!user.verified) {
-      return res.status(403).json({ error: 'Email not verified', needsVerification: true, email: user.email });
-    }
     const pub = { id: user.id, name: user.name, email: user.email, role: user.role, phone: user.phone, language: user.language, avatar: user.avatar, assigned_professional_id: user.assigned_professional_id, assigned_professional_name: user.assigned_professional_name, verified: user.verified, created_at: user.created_at };
     res.json({ user: pub, token: sign(pub) });
   } catch (err) { res.status(500).json({ error: err.message }); }
