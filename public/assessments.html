@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mental Health Assessments — Ruhuka</title>
+  <meta name="description" content="Free mental health screening tests inspired by clinical standards. Understand how you're feeling with our comprehensive assessments." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css?v=13" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="/index.html" class="logo">Ruhuka<span>.</span></a>
+      <div class="nav-links">
+        <a href="/index.html" data-i18n="nav_home">Home</a>
+        <a href="/assessments.html" class="active" data-i18n="nav_assessments">Assessments</a>
+        <a href="/coming-soon.html" data-i18n="nav_coming">Coming Soon</a>
+        <a href="/partner.html" data-i18n="nav_partner">Partner</a>
+        <button class="lang-toggle" id="langToggle">EN / FR</button>
+        <span id="navAuth"><a class="btn btn-outline btn-sm" href="/index.html" data-i18n="nav_signin">Sign in</a></span>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-hero reveal in">
+    <div class="container">
+      <div class="section-label">Free Mental Health Tests</div>
+      <h1 data-i18n="assessments_title">Mental Health Assessments</h1>
+      <p class="sub" data-i18n="assessments_sub">Choose a screening test to better understand how you are feeling. These are self-screening tools, not a diagnosis.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="assessment-grid" id="assessmentGrid">
+        <div class="assessment-card" data-test="anxiety">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+          <h3>Anxiety</h3>
+          <p>For people feeling intense worry or apprehension about everyday life. Understand your anxiety symptoms and severity.</p>
+          <div class="card-meta"><span>7 questions</span><span>~3 min</span></div>
+          <button class="btn btn-primary assessment-start-btn" data-test="anxiety">Start Test</button>
+        </div>
+        <div class="assessment-card" data-test="depression">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 15s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div>
+          <h3>Depression</h3>
+          <p>For people experiencing persistent and intense feelings of melancholy or hopelessness. Screen for depressive symptoms.</p>
+          <div class="card-meta"><span>9 questions</span><span>~4 min</span></div>
+          <button class="btn btn-primary assessment-start-btn" data-test="depression">Start Test</button>
+        </div>
+        <div class="assessment-card" data-test="ptsd">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+          <h3>PTSD</h3>
+          <p>For people that develop symptoms after experiencing a life-threatening event or prolonged exposure to a highly stressful situation.</p>
+          <div class="card-meta"><span>8 questions</span><span>~4 min</span></div>
+          <button class="btn btn-primary assessment-start-btn" data-test="ptsd">Start Test</button>
+        </div>
+        <div class="assessment-card" data-test="stress">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg></div>
+          <h3>Stress</h3>
+          <p>Assess your perceived stress levels and understand how stress impacts your daily functioning and wellbeing.</p>
+          <div class="card-meta"><span>10 questions</span><span>~4 min</span></div>
+          <button class="btn btn-primary assessment-start-btn" data-test="stress">Start Test</button>
+        </div>
+        <div class="assessment-card" data-test="sleep">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>
+          <h3>Sleep Quality</h3>
+          <p>Evaluate your sleep patterns and quality. Learn if your sleep difficulties may be affecting your mental health.</p>
+          <div class="card-meta"><span>7 questions</span><span>~3 min</span></div>
+          <button class="btn btn-primary assessment-start-btn" data-test="sleep">Start Test</button>
+        </div>
+        <div class="assessment-card" data-test="wellbeing">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <h3>General Wellbeing</h3>
+          <p>A comprehensive check-in covering your emotional, social and physical wellbeing. Get a holistic view of your mental health.</p>
+          <div class="card-meta"><span>12 questions</span><span>~5 min</span></div>
+          <button class="btn btn-primary assessment-start-btn" data-test="wellbeing">Start Test</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quizSection" class="section" style="display:none;">
+    <div class="container" style="max-width:680px;">
+      <div id="quizHeader">
+        <h2 id="quizTitle"></h2>
+        <p class="section-sub" id="quizSub"></p>
+      </div>
+      <div class="card" id="quizForm">
+        <div class="quiz-progress" id="quizProgress"></div>
+        <div id="quizQuestion"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div style="display:flex;gap:12px;">
+          <button class="btn btn-outline" id="quizPrev" style="display:none;">Back</button>
+          <button class="btn btn-primary" id="quizNext">Continue</button>
+        </div>
+      </div>
+      <div class="card result-card" id="quizResult" style="display:none;margin-top:16px;">
+        <div id="quizResultContent"></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px;">
+          <button class="btn btn-outline" id="quizRetake">Take quiz again</button>
+          <a href="/index.html" class="btn btn-primary" id="quizGetStarted">Get started with Ruhuka</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band reveal" style="background:var(--bg-soft);border-top:1px solid var(--border);">
+    <div class="container">
+      <h2 data-i18n="cta_title">Your journey starts today</h2>
+      <p data-i18n="cta_sub">Join thousands across East Africa who are taking a step toward feeling better.</p>
+      <div class="ctas" style="justify-content:center;">
+        <a href="/index.html" class="btn btn-primary btn-lg" data-i18n="cta_cta_1">Get Started Free</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container" data-i18n="footer">&copy; 2026 Ruhuka Platform. All rights reserved.</div>
+  </footer>
+
+  <script src="/js/api.js?v=13"></script>
+  <script src="/js/assessments.js?v=13"></script>
+</body>
+</html>

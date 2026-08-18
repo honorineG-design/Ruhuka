@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partner With Us — Ruhuka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css?v=13" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="/index.html" class="logo">Ruhuka<span>.</span></a>
+      <div class="nav-links">
+        <a href="/index.html" data-i18n="nav_home">Home</a>
+        <a href="/assessments.html" data-i18n="nav_assessments">Assessments</a>
+        <a href="/partner.html" class="active" data-i18n="nav_partner">Partner</a>
+        <a href="/coming-soon.html" data-i18n="nav_coming">Coming Soon</a>
+        <button class="lang-toggle" id="langToggle">EN / FR</button>
+        <span id="navAuth"><a class="btn btn-outline btn-sm" href="/index.html" data-i18n="nav_signin">Sign in</a></span>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="section-label" data-i18n="partner_label">Partner With Us</div>
+      <h1 data-i18n="partner_title">Invest in a healthier East Africa</h1>
+      <p class="sub" data-i18n="partner_sub">Mental health is a human right, not a privilege. Join us to help close the treatment gap in East Africa.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="partner-options">
+        <div class="partner-option-card" data-intent="career">
+          <h3>Career Opportunities</h3>
+          <p>Join our mission-driven team. We're looking for passionate individuals in engineering, product, clinical operations, community outreach, and more.</p>
+          <ul>
+            <li>Clinical roles: therapists, counselors, supervisors</li>
+            <li>Tech roles: developers, designers, data scientists</li>
+            <li>Operations: community liaisons, training coordinators</li>
+            <li>Leadership: program directors, regional managers</li>
+          </ul>
+          <button class="btn btn-primary btn-pick" data-type="career">Apply for a role</button>
+        </div>
+        <div class="partner-option-card" data-intent="investor">
+          <h3>Investor Partnership</h3>
+          <p>We're raising Series A funding to scale across East Africa. Join us in building a sustainable mental health platform with strong social impact.</p>
+          <ul>
+            <li>Proven model with early traction</li>
+            <li>Aligned with UN SDG 3 (Good Health &amp; Wellbeing)</li>
+            <li>ESG-focused investment opportunity</li>
+            <li>Multi-revenue stream model</li>
+          </ul>
+          <button class="btn btn-primary btn-pick" data-type="investor">Investor inquiry</button>
+        </div>
+        <div class="partner-option-card" data-intent="sponsorship">
+          <h3>Sponsorship</h3>
+          <p>Sponsor our programs and help make mental health support free and accessible. Choose a tier that aligns with your goals.</p>
+          <ul>
+            <li>Logo on website &amp; app</li>
+            <li>Monthly impact reports</li>
+            <li>Certificate of partnership</li>
+            <li>Social media recognition</li>
+          </ul>
+          <button class="btn btn-outline btn-pick" data-type="sponsorship">Become a sponsor</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--bg-soft);">
+    <div class="container">
+      <div class="section-label">Sponsorship Tiers</div>
+      <h2>Choose your level of impact</h2>
+      <p class="sub">Every tier makes a real difference in someone's mental health journey.</p>
+      <div class="tier-grid">
+        <div class="tier-card">
+          <div class="tier-badge tier-bronze">Bronze</div>
+          <div class="tier-price">$5,000<small>/year</small></div>
+          <ul class="tier-perks">
+            <li>Logo on Ruhuka website</li>
+            <li>Quarterly impact report</li>
+            <li>Certificate of partnership</li>
+            <li>Social media mention (1x)</li>
+            <li>Help fund 25 free therapy sessions</li>
+          </ul>
+          <button class="btn btn-outline btn-pick" data-type="sponsorship" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">Select Bronze</button>
+        </div>
+        <div class="tier-card">
+          <div class="tier-badge tier-silver">Silver</div>
+          <div class="tier-price">$15,000<small>/year</small></div>
+          <ul class="tier-perks">
+            <li>Logo on website &amp; app</li>
+            <li>Monthly impact reports</li>
+            <li>Certificate of partnership</li>
+            <li>Social media features (4x/year)</li>
+            <li>Help fund 75 free therapy sessions</li>
+            <li>Invitation to annual summit</li>
+          </ul>
+          <button class="btn btn-outline btn-pick" data-type="sponsorship" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">Select Silver</button>
+        </div>
+        <div class="tier-card tier-featured">
+          <div class="tier-badge tier-gold">Gold</div>
+          <div class="tier-price">$50,000<small>/year</small></div>
+          <ul class="tier-perks">
+            <li>Premium logo placement (website, app, materials)</li>
+            <li>Monthly impact reports + data dashboard</li>
+            <li>Certificate &amp; trophy of partnership</li>
+            <li>Social media features (monthly)</li>
+            <li>Help fund 250 free therapy sessions</li>
+            <li>VIP seat at annual summit</li>
+            <li>Co-branded awareness campaign</li>
+          </ul>
+          <button class="btn btn-primary btn-pick" data-type="sponsorship" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">Select Gold</button>
+        </div>
+        <div class="tier-card">
+          <div class="tier-badge tier-platinum">Platinum</div>
+          <div class="tier-price">$100,000<small>/year</small></div>
+          <ul class="tier-perks">
+            <li>All Gold benefits included</li>
+            <li>Title sponsorship of a regional program</li>
+            <li>Board advisory seat</li>
+            <li>Annual co-hosted mental health event</li>
+            <li>Help fund 500+ free therapy sessions</li>
+            <li>Dedicated impact case study</li>
+            <li>First right of refusal for future rounds</li>
+          </ul>
+          <button class="btn btn-outline btn-pick" data-type="sponsorship" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">Select Platinum</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="form" class="section reveal" style="background:var(--bg-soft);">
+    <div class="container" style="max-width:680px;">
+      <div class="section-label">Get in touch</div>
+      <h2>Tell us how you'd like to help</h2>
+      <p class="sub">Fill in the form and our partnerships team will get back to you within 2 business days.</p>
+      <div class="card">
+        <div class="error-box" id="partnerError"></div>
+        <form id="partnerForm">
+          <div class="form-group">
+            <label for="inType">I'm interested in</label>
+            <select id="inType">
+              <option value="career">Career Opportunities</option>
+              <option value="investor">Investor Partnership</option>
+              <option value="sponsorship">Sponsorship</option>
+            </select>
+          </div>
+          <div class="row-2">
+            <div class="form-group"><label for="inName">Full name</label><input type="text" id="inName" placeholder="Your name" required /></div>
+            <div class="form-group"><label for="inEmail">Email</label><input type="email" id="inEmail" placeholder="you@example.com" required /></div>
+          </div>
+          <div class="row-2">
+            <div class="form-group"><label for="inPhone">Phone <span class="muted" style="font-weight:400;">(optional)</span></label><input type="tel" id="inPhone" placeholder="+250 7XX XXX XXX" /></div>
+            <div class="form-group"><label for="inOrg">Organization <span class="muted" style="font-weight:400;">(optional)</span></label><input type="text" id="inOrg" placeholder="Company / institution" /></div>
+          </div>
+          <div class="form-group">
+            <label for="inMsg">Message</label>
+            <textarea id="inMsg" placeholder="Tell us a little about what you're looking for..." style="min-height:120px;"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;" id="partnerBtn">Send inquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="container">
+      <div class="section-label">Contact us</div>
+      <h2>Other ways to reach us</h2>
+      <p class="sub">Prefer email or a call? We're happy to help.</p>
+      <div class="contact-grid">
+        <div class="contact-item"><span class="contact-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg></span><div><b>Email</b><span>partnerships@ruhuka.app</span></div></div>
+        <div class="contact-item"><span class="contact-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><div><b>Phone</b><span>+250 788 000 000</span></div></div>
+        <div class="contact-item"><span class="contact-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><div><b>Office</b><span>Kigali Innovation City<br />Kigali, Rwanda</span></div></div>
+        <div class="contact-item"><span class="contact-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><div><b>Hours</b><span>Mon&ndash;Fri, 9:00&ndash;18:00 EAT</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container" data-i18n="footer">&copy; 2026 Ruhuka Platform. All rights reserved.</div>
+  </footer>
+
+  <script src="/js/api.js?v=13"></script>
+  <script src="/js/partner.js?v=13"></script>
+  <div id="toasts"></div>
+</body>
+</html>

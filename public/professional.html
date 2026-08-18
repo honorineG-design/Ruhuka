@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professional Dashboard — Ruhuka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css?v=13" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="/index.html" class="logo">Ruhuka<span>.</span></a>
+      <div class="nav-links">
+        <a href="/index.html" data-i18n="nav_home">Home</a>
+        <button class="lang-toggle" id="langToggle">EN / FR</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dash">
+    <aside class="sidebar">
+      <div class="user">
+        <div class="avatar" id="sideAvatar"></div>
+        <div class="meta">
+          <div class="name" id="sideName">Loading...</div>
+          <div class="role" id="sideRole">Professional</div>
+        </div>
+      </div>
+      <a data-section="waiting" class="active" data-i18n="waiting_title">Waiting List</a>
+      <a data-section="patients" data-i18n="patients_title">My Patients</a>
+      <a data-section="messages">Messages</a>
+      <a data-section="notifications" data-i18n="prof_notif_title">Notifications</a>
+      <a data-section="resources" data-i18n="prof_resources_title">Resources</a>
+      <a data-section="profile" data-i18n="prof_profile_title">Profile</a>
+      <div class="spacer"></div>
+      <a id="logoutBtn" data-i18n="nav_logout">Log out</a>
+    </aside>
+
+    <main class="main">
+      <section class="dash-section active" id="waiting">
+        <h1 class="section-title" data-i18n="waiting_title">Waiting List</h1>
+        <p class="section-sub" data-i18n="waiting_sub">Patients who completed an assessment and are waiting for a professional.</p>
+        <div id="waitingList"><div class="card"><p class="muted">Loading...</p></div></div>
+      </section>
+
+      <section class="dash-section" id="patients">
+        <h1 class="section-title" data-i18n="patients_title">My Patients</h1>
+        <p class="section-sub" data-i18n="patients_sub">Patients who have been matched with you.</p>
+        <div id="patientsList"><div class="card"><p class="muted">Loading...</p></div></div>
+      </section>
+
+      <section class="dash-section" id="messages">
+        <h1 class="section-title">Messages</h1>
+        <p class="section-sub">Send and receive messages from your patients.</p>
+        <div class="msg-layout">
+          <div class="msg-sidebar" id="convList"><div class="card"><p class="muted">Loading conversations...</p></div></div>
+          <div class="msg-main">
+            <div class="msg-header" id="msgHeader"><p class="muted" style="margin:0;">Select a patient to start messaging</p></div>
+            <div class="msg-thread" id="msgThread"></div>
+            <div class="msg-compose" id="msgCompose" style="display:none;">
+              <textarea id="msgInput" placeholder="Write a reply..." rows="2"></textarea>
+              <button class="btn btn-primary" id="msgSendBtn">Send</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dash-section" id="notifications">
+        <h1 class="section-title" data-i18n="prof_notif_title">Notifications</h1>
+        <p class="section-sub" data-i18n="prof_notif_sub">Alerts and updates.</p>
+        <div id="notifList"><div class="card"><p class="muted">Loading...</p></div></div>
+      </section>
+
+      <section class="dash-section" id="resources">
+        <h1 class="section-title" data-i18n="prof_resources_title">Clinical Resources</h1>
+        <p class="section-sub" data-i18n="prof_resources_sub">Guidance and tools to support your practice on Ruhuka.</p>
+        <div class="resource-grid">
+          <div class="resource-card">
+            <div class="resource-header"><span class="ric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><h3>Risk level guide</h3></div>
+            <ul>
+              <li><strong style="color:#34d399;">Low</strong> -- general check-in; supportive follow-up within a week.</li>
+              <li><strong style="color:#fbbf24;">Moderate</strong> -- regular check-ins; consider scheduling a session.</li>
+              <li><strong style="color:#f87171;">High</strong> -- contact the patient promptly; follow crisis protocol and use available hotlines.</li>
+            </ul>
+          </div>
+          <div class="resource-card">
+            <div class="resource-header"><span class="ric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></span><h3>Screening scales</h3></div>
+            <ul>
+              <li>PHQ-9 -- depression severity screening</li>
+              <li>GAD-7 -- anxiety severity screening</li>
+              <li>PSS-10 -- perceived stress scale</li>
+              <li>Pittsburgh PSQI -- sleep quality index</li>
+            </ul>
+            <p style="margin-top:10px;">Use these alongside the patient's Ruhuka screening quiz for context.</p>
+          </div>
+          <div class="resource-card">
+            <div class="resource-header"><span class="ric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><h3>Helplines</h3></div>
+            <div id="hotlines"><p class="muted">Loading...</p></div>
+          </div>
+          <div class="resource-card">
+            <div class="resource-header"><span class="ric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><h3>Guidelines</h3></div>
+            <ul>
+              <li>WHO mhGAP intervention guide</li>
+              <li>Follow your country's licensing and telehealth rules</li>
+              <li>Document all consultations securely</li>
+              <li>Prioritize confidentiality and informed consent</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="dash-section" id="profile">
+        <h1 class="section-title" data-i18n="prof_profile_title">Profile</h1>
+        <p class="section-sub" data-i18n="prof_profile_sub">Manage your professional information.</p>
+        <div class="card" style="max-width:520px;">
+          <div class="profile-head">
+            <div class="avatar lg" id="profAvatar"></div>
+            <div>
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;"><span data-i18n="profile_upload">Upload picture</span><input type="file" id="avatarInput" accept="image/*" style="display:none;" /></label>
+              <p class="muted" style="font-size:12px;margin-top:6px;" data-i18n="profile_upload_hint">PNG or JPG</p>
+            </div>
+          </div>
+          <div class="form-group"><label for="profName" data-i18n="auth_fullname">Full name</label><input type="text" id="profName" /></div>
+          <div class="form-group"><label for="profPhone" data-i18n="auth_phone">Phone number</label><input type="tel" id="profPhone" placeholder="+250 7XX XXX XXX" /></div>
+          <button class="btn btn-primary" id="saveProfileBtn" data-i18n="profile_save">Save changes</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/api.js?v=13"></script>
+  <script src="/js/professional.js?v=13"></script>
+  <div id="toasts"></div>
+</body>
+</html>

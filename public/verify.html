@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify Email — Ruhuka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css?v=13" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="/index.html" class="logo">Ruhuka<span>.</span></a>
+      <div class="nav-links">
+        <a href="/index.html" data-i18n="nav_home">Home</a>
+        <button class="lang-toggle" id="langToggle">EN / FR</button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="auth-wrap" style="margin-top:80px;">
+    <div class="auth-card" style="text-align:center;">
+      <div style="margin-bottom:24px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48" style="color:var(--accent);"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+      </div>
+      <h1 data-i18n="verify_title">Verify your email</h1>
+      <p class="sub" id="verifySub" data-i18n="verify_sub">Enter the 6-digit code we sent to your email.</p>
+      <div class="error-box" id="verifyError"></div>
+      <form id="verifyForm" style="text-align:left;">
+        <div class="form-group">
+          <label for="verifyEmail" data-i18n="auth_email">Email</label>
+          <input type="email" id="verifyEmail" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+        <div class="form-group">
+          <label for="verifyCode" data-i18n="verify_code_label">Verification code</label>
+          <input type="text" id="verifyCode" placeholder="123456" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" autocomplete="one-time-code" required style="text-align:center;font-size:24px;letter-spacing:10px;font-weight:700;" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;" id="verifyBtn" data-i18n="verify_btn">Verify</button>
+      </form>
+      <p style="margin-top:20px;font-size:13px;color:var(--text-dim);">
+        <span data-i18n="verify_no_code">Didn't receive the code?</span>
+        <a href="#" id="resendLink" data-i18n="verify_resend">Resend code</a>
+      </p>
+      <p style="margin-top:12px;font-size:13px;">
+        <a href="/index.html" data-i18n="verify_back">Back to sign in</a>
+      </p>
+    </div>
+  </section>
+
+  <div id="toasts"></div>
+
+  <script src="/js/api.js?v=13"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      applyLang();
+
+      const params = new URLSearchParams(window.location.search);
+      const emailParam = params.get('email') || '';
+      const codeParam = params.get('code') || '';
+      if (emailParam) document.getElementById('verifyEmail').value = emailParam;
+      if (codeParam) document.getElementById('verifyCode').value = codeParam;
+
+      if (emailParam && codeParam) {
+        try {
+          const res = await api('/verify-email', { method: 'POST', body: JSON.stringify({ email: emailParam, code: codeParam }) });
+          localStorage.setItem('token', res.token);
+          localStorage.setItem('user', JSON.stringify(res.user));
+          toast(getLang() === 'fr' ? 'Email verifie !' : 'Email verified!', 'success');
+          setTimeout(() => {
+            window.location.href = res.user.role === 'professional' ? '/professional.html' : '/patient.html';
+          }, 1000);
+          return;
+        } catch (err) {
+          document.getElementById('verifyError').textContent = err.message;
+          document.getElementById('verifyError').classList.add('show');
+        }
+      }
+
+      document.getElementById('verifyForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('verifyEmail').value.trim();
+        const code = document.getElementById('verifyCode').value.trim();
+        const btn = document.getElementById('verifyBtn');
+        if (!email || !code) { toast(getLang() === 'fr' ? 'Remplissez tous les champs' : 'Fill in all fields', 'error'); return; }
+        btn.disabled = true;
+        try {
+          const res = await api('/verify-email', { method: 'POST', body: JSON.stringify({ email, code }) });
+          localStorage.setItem('token', res.token);
+          localStorage.setItem('user', JSON.stringify(res.user));
+          toast(getLang() === 'fr' ? 'Email verifie !' : 'Email verified!', 'success');
+          setTimeout(() => {
+            window.location.href = res.user.role === 'professional' ? '/professional.html' : '/patient.html';
+          }, 1000);
+        } catch (err) {
+          document.getElementById('verifyError').textContent = err.message;
+          document.getElementById('verifyError').classList.add('show');
+        }
+        btn.disabled = false;
+      });
+
+      document.getElementById('resendLink').addEventListener('click', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('verifyEmail').value.trim();
+        if (!email) { toast(getLang() === 'fr' ? 'Entrez votre email' : 'Enter your email', 'error'); return; }
+        try {
+          await api('/send-verification', { method: 'POST', body: JSON.stringify({ email }) });
+          toast(getLang() === 'fr' ? 'Code renvoye !' : 'Code resent!', 'success');
+        } catch (err) { toast(err.message, 'error'); }
+      });
+    });
+  </script>
+</body>
+</html>

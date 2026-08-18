@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruhuka — Mental Health for East Africa</title>
+  <meta name="description" content="Access licensed therapists, track your mood, journal your thoughts, and get matched with the right support — built for East Africa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css?v=13" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="/index.html" class="logo">Ruhuka<span>.</span></a>
+      <div class="nav-links">
+        <a href="/index.html" class="active" data-i18n="nav_home">Home</a>
+        <a data-scroll="how" data-i18n="nav_how">How it works</a>
+        <a href="/assessments.html" data-i18n="nav_assessments">Assessments</a>
+        <a href="/coming-soon.html" data-i18n="nav_coming">Coming Soon</a>
+        <a href="/partner.html" data-i18n="nav_partner">Partner</a>
+        <button class="lang-toggle" id="langToggle">EN / FR</button>
+        <span id="navAuth"><a class="btn btn-outline btn-sm" data-scroll="auth" data-i18n="nav_signin">Sign in</a></span>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-copy">
+        <div class="hero-badge"><span class="pulse-dot"></span><span data-i18n="hero_label">Available across East Africa</span></div>
+        <h1><span data-i18n="hero_title_1">Care that speaks your</span><br /><span class="accent" data-i18n="hero_title_2">language</span></h1>
+        <p class="sub" data-i18n="hero_sub">Access licensed therapists, track your mood, journal your thoughts, and get matched with the right support — built for East Africa.</p>
+        <div class="ctas">
+          <a class="btn btn-primary btn-lg" data-auth="patient" data-i18n="hero_cta_1">Get Started Free</a>
+          <a class="btn btn-outline btn-lg" data-auth="professional" data-i18n="hero_cta_2">Join as Professional</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div class="img-frame">
+          <img src="/images/hero.svg" alt="Supportive conversation illustration" />
+        </div>
+        <div class="hero-float f1"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div><b>Matched in minutes</b><span>A licensed therapist</span></div></div>
+        <div class="hero-float f2"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><div><b>Private &amp; secure</b><span>Your data stays safe</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="auth" class="auth-wrap reveal">
+    <div class="auth-card" id="authCard">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" data-i18n="auth_tab_signin">Sign in</button>
+        <button class="auth-tab" id="tabRegister" data-i18n="auth_tab_register">Create account</button>
+      </div>
+      <h1 id="authTitle" data-i18n="auth_welcome">Welcome back</h1>
+      <p class="sub" id="authSub" data-i18n="auth_signin_sub">Sign in to access your dashboard.</p>
+      <div class="error-box" id="authError"></div>
+      <form id="authForm">
+        <div class="form-group" id="groupName" style="display:none;">
+          <label for="name" data-i18n="auth_fullname">Full name</label>
+          <input type="text" id="name" placeholder="Your name" autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="email" data-i18n="auth_email">Email</label>
+          <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+        <div class="form-group">
+          <label for="password" data-i18n="auth_password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="password" placeholder="At least 8 characters" autocomplete="current-password" required />
+            <button type="button" class="toggle" id="togglePw">SHOW</button>
+          </div>
+        </div>
+        <div class="form-group" id="groupPhone" style="display:none;">
+          <label for="phone" data-i18n="auth_phone">Phone number <span class="muted" style="font-weight:400;" data-i18n="auth_phone_opt">(optional)</span></label>
+          <input type="tel" id="phone" placeholder="+250 7XX XXX XXX" autocomplete="tel" />
+        </div>
+        <div class="form-group" id="groupLang" style="display:none;">
+          <label for="lang" data-i18n="auth_lang">Preferred language</label>
+          <select id="lang">
+            <option value="en">English</option>
+            <option value="fr">Fran&ccedil;ais</option>
+          </select>
+        </div>
+        <div class="form-group" id="groupRole" style="display:none;">
+          <label for="role" data-i18n="auth_role">I am a</label>
+          <select id="role">
+            <option value="patient" data-i18n="auth_patient">Patient</option>
+            <option value="professional" data-i18n="auth_professional">Professional</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;" id="authBtn" data-i18n="auth_signin_btn">Sign in</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="how" class="section reveal">
+    <div class="container">
+      <div class="section-label" data-i18n="how_label">How it works</div>
+      <h2 data-i18n="how_title">Three steps to feeling better</h2>
+      <p class="sub" data-i18n="how_sub">Simple, private, and built around you.</p>
+      <div class="steps">
+        <div class="card"><span class="step-num">1</span><h3 data-i18n="how_step1">Create your account</h3><p data-i18n="how_step1_d">Sign up in seconds. Your data stays private and encrypted.</p></div>
+        <div class="card"><span class="step-num">2</span><h3 data-i18n="how_step2">Take your assessment</h3><p data-i18n="how_step2_d">Answer a few questions so we can understand your needs.</p></div>
+        <div class="card"><span class="step-num">3</span><h3 data-i18n="how_step3">Get matched</h3><p data-i18n="how_step3_d">We connect you with a licensed professional who fits your needs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section reveal" style="background:var(--bg-soft);">
+    <div class="container">
+      <div class="section-label" data-i18n="features_label">What you get</div>
+      <h2 data-i18n="features_title">Everything you need, in one place</h2>
+      <p class="sub" data-i18n="features_sub">Tools that make support feel close, safe and personal.</p>
+      <div class="features">
+        <div class="feature-card"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><h3 data-i18n="f1_title">Matched support</h3><p data-i18n="f1_d">Licensed professionals review your assessment and reach out personally.</p></div>
+        <div class="feature-card"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><h3 data-i18n="f2_title">Daily mood tracking</h3><p data-i18n="f2_d">One tap a day to record how you feel and watch your patterns over time.</p></div>
+        <div class="feature-card"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><h3 data-i18n="f3_title">Private journal</h3><p data-i18n="f3_d">A safe space to write your thoughts, feelings and wins.</p></div>
+        <div class="feature-card"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><h3 data-i18n="f4_title">Direct contact</h3><p data-i18n="f4_d">Message your assigned therapist and get notified when they respond.</p></div>
+        <div class="feature-card"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3 data-i18n="f5_title">Private by design</h3><p data-i18n="f5_d">Your conversations and records are encrypted and never shared without consent.</p></div>
+        <div class="feature-card"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><h3 data-i18n="f6_title">Available in your language</h3><p data-i18n="f6_d">English, French, Kiswahili and Kinyarwanda.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="section reveal">
+    <div class="container">
+      <div class="section-label" data-i18n="testimonials_label">Testimonials</div>
+      <h2 data-i18n="testimonials_title">Real people, real progress</h2>
+      <p class="sub" data-i18n="testimonials_sub">Stories from people who found their way with Ruhuka.</p>
+      <div class="testimonials">
+        <div class="testimonial">
+          <p class="quote">"The assessment understood me better than I expected. I was matched with a therapist within a day and I finally feel heard."</p>
+          <div class="who"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Amina" onerror="imgFallback(this)" /><div><b>Amina K.</b><span>Patient, Kigali</span></div></div>
+        </div>
+        <div class="testimonial">
+          <p class="quote">"Tracking my mood every day helped me see patterns I never noticed. The journal feature is my safe space."</p>
+          <div class="who"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Samuel" onerror="imgFallback(this)" /><div><b>Samuel O.</b><span>Patient, Musanze</span></div></div>
+        </div>
+        <div class="testimonial">
+          <p class="quote">"As a professional, Ruhuka makes it easy to connect with patients who genuinely need my help."</p>
+          <div class="who"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80" alt="Grace" onerror="imgFallback(this)" /><div><b>Dr. Grace M.</b><span>Licensed Therapist</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" style="background:var(--bg-soft);">
+    <div class="container">
+      <div class="section-label">Why Ruhuka</div>
+      <h2>Built for East Africa, designed for everyone</h2>
+      <p class="sub">Professional, private, and accessible — wherever you are.</p>
+      <div class="trust-bar">
+        <div class="trust-badge">
+          <div class="badge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h4>Clinician Vetted</h4>
+          <p>All professionals are licensed and verified before joining</p>
+        </div>
+        <div class="trust-badge">
+          <div class="badge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h4>HIPAA Compliant</h4>
+          <p>Your data is encrypted end-to-end and never shared</p>
+        </div>
+        <div class="trust-badge">
+          <div class="badge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <h4>4 Languages</h4>
+          <p>English, French, Kiswahili and Kinyarwanda</p>
+        </div>
+        <div class="trust-badge">
+          <div class="badge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h4>12,000+ Users</h4>
+          <p>Trusted by thousands across East Africa</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="partner" class="section reveal">
+    <div class="container">
+      <div class="section-label" data-i18n="partner_label">Partner With Us</div>
+      <h2 data-i18n="partner_title">Invest in a healthier East Africa</h2>
+      <p class="sub" data-i18n="partner_sub">Mental health is a human right, not a privilege. Join us to help close the treatment gap.</p>
+      <div class="partner-options">
+        <div class="partner-option-card">
+          <h3>Career Opportunities</h3>
+          <p>Join our mission-driven team. We're looking for passionate individuals in engineering, product, clinical operations, and more.</p>
+          <ul>
+            <li>Clinical roles: therapists, counselors, supervisors</li>
+            <li>Tech roles: developers, designers, data scientists</li>
+            <li>Operations: community liaisons, training coordinators</li>
+          </ul>
+          <a href="/partner.html?type=career" class="btn btn-primary">View Open Roles</a>
+        </div>
+        <div class="partner-option-card">
+          <h3>Investor Partnership</h3>
+          <p>We're raising Series A funding to scale across East Africa. Join us in building a sustainable mental health platform with strong social impact.</p>
+          <ul>
+            <li>Proven model with early traction</li>
+            <li>Aligned with UN SDG 3 (Good Health &amp; Wellbeing)</li>
+            <li>ESG-focused investment opportunity</li>
+          </ul>
+          <a href="/partner.html?type=investor" class="btn btn-primary">Investor Inquiry</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="coming" class="section reveal" style="background:var(--bg-soft);">
+    <div class="container">
+      <div class="section-label" data-i18n="coming_label">Coming Soon</div>
+      <h2 data-i18n="coming_title">What's on the horizon</h2>
+      <p class="sub" data-i18n="coming_sub">We're building powerful new ways for you to access mental health support.</p>
+      <div class="coming-soon-grid">
+        <div class="coming-soon-card">
+          <div class="coming-soon-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 12h10M12 7v10"/></svg></div>
+          <h3>Ruhuka Mobile App</h3>
+          <p>Our full-featured mobile app for Android and iOS. Take assessments, chat with therapists, track your mood, and journal.</p>
+          <div class="coming-soon-status"><span class="status-badge status-beta">In Development</span><span class="status-date">ETA: Q3 2026</span></div>
+        </div>
+        <div class="coming-soon-card">
+          <div class="coming-soon-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <h3>Phone Consultation</h3>
+          <p>A toll-free phone consultation service with licensed therapists. Perfect for those who prefer speaking directly.</p>
+          <div class="coming-soon-status"><span class="status-badge status-soon">Launching Soon</span><span class="status-date">ETA: Q2 2026</span></div>
+        </div>
+        <div class="coming-soon-card">
+          <div class="coming-soon-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v4M16 2v4M3 10h18M5 14h14M7 18h10M9 22h6"/></svg></div>
+          <h3>USSD &amp; SMS Support</h3>
+          <p>For those without smartphones or internet access -- mental health check-ins and crisis resources via short code.</p>
+          <div class="coming-soon-status"><span class="status-badge status-soon">Launching Soon</span><span class="status-date">ETA: Q2 2026</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section reveal">
+    <div class="container" style="max-width:760px;">
+      <div class="section-label" data-i18n="faq_label">Questions</div>
+      <h2 data-i18n="faq_title">Frequently asked questions</h2>
+      <p class="sub" data-i18n="faq_sub">Everything you might want to know before getting started.</p>
+      <div class="faq-item">
+        <button class="faq-q">Is Ruhuka confidential? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes. Your account, mood data, journal and messages are encrypted and private. We never share your information without your consent.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How much does it cost? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Basic check-ins, the screening quiz, mood tracking and journaling are free. You only pay when you book a paid session with a therapist.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Who are the professionals on the platform? <span class="plus">+</span></button>
+        <div class="faq-a"><p>All professionals are licensed, vetted and trained in the communities they serve. You can message yours directly from your dashboard.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What if I'm in crisis? <span class="plus">+</span></button>
+        <div class="faq-a"><p>If you feel unsafe right now, call the emergency number or a 24/7 helpline immediately. You'll always find them in your dashboard resources.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is this a replacement for medical care? <span class="plus">+</span></button>
+        <div class="faq-a"><p>No. Ruhuka is a support platform, not an emergency service. The screening quiz is a self-check, not a diagnosis. Always consult a licensed professional.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band reveal" style="background:var(--bg-soft);border-top:1px solid var(--border);">
+    <div class="container">
+      <h2 data-i18n="cta_title">Your journey starts today</h2>
+      <p data-i18n="cta_sub">Join thousands across East Africa who are taking a step toward feeling better.</p>
+      <div class="ctas" style="justify-content:center;">
+        <a class="btn btn-primary btn-lg" data-auth="patient" data-i18n="cta_cta_1">Get Started Free</a>
+        <a href="/coming-soon.html" class="btn btn-outline btn-lg" data-i18n="cta_cta_2">See what's next</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container" data-i18n="footer">&copy; 2026 Ruhuka Platform. All rights reserved.</div>
+  </footer>
+
+  <script src="/js/api.js?v=13"></script>
+  <script src="/js/login.js?v=13"></script>
+</body>
+</html>
