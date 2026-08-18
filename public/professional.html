@@ -41,8 +41,13 @@
 
     <main class="main">
       <section class="dash-section active" id="waiting">
-        <h1 class="section-title" data-i18n="waiting_title">Waiting List</h1>
-        <p class="section-sub" data-i18n="waiting_sub">Patients who completed an assessment and are waiting for a professional.</p>
+        <div style="display:flex;align-items:center;gap:24px;margin-bottom:20px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:200px;">
+            <h1 class="section-title" data-i18n="waiting_title">Waiting List</h1>
+            <p class="section-sub" data-i18n="waiting_sub">Patients who completed an assessment and are waiting for a professional.</p>
+          </div>
+          <img src="/images/professionals.jpg" alt="Professional dashboard" style="width:160px;height:140px;border-radius:20px;object-fit:cover;border:1px solid var(--border);box-shadow:var(--shadow);flex-shrink:0;" loading="lazy" />
+        </div>
         <div id="waitingList"><div class="card"><p class="muted">Loading...</p></div></div>
       </section>
 

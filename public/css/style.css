@@ -422,9 +422,15 @@ img { max-width: 100%; display: block; }
     radial-gradient(700px 450px at 15% 15%, rgba(94, 168, 154, 0.10), transparent 60%),
     radial-gradient(600px 400px at 85% 80%, rgba(94, 168, 154, 0.06), transparent 60%);
 }
-.page-hero .container { position: relative; }
+.page-hero .container { position: relative; display: flex; align-items: center; justify-content: center; gap: 60px; flex-wrap: wrap; }
+.page-hero .hero-text { flex: 1; min-width: 300px; max-width: 560px; text-align: left; }
 .page-hero h1 { font-size: 48px; letter-spacing: -0.04em; margin: 10px 0 16px; font-weight: 800; }
-.page-hero .sub { color: var(--text-dim); font-size: 17px; max-width: 620px; margin: 0 auto; }
+.page-hero .sub { color: var(--text-dim); font-size: 17px; max-width: 520px; }
+.page-hero-img {
+  flex-shrink: 0; width: 380px; height: 340px; border-radius: 24px; object-fit: cover;
+  border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+  animation: floaty 8s ease-in-out infinite;
+}
 
 /* ── DASHBOARD ──────────────────────────────────────────────────── */
 .dash { display: grid; grid-template-columns: 270px 1fr; min-height: calc(100vh - 68px); }

@@ -44,8 +44,13 @@
 
     <main class="main">
       <section class="dash-section active" id="overview">
-        <h1 class="section-title" id="greeting">Welcome back.</h1>
-        <p class="section-sub" data-i18n="overview_sub">Here's your mental health overview.</p>
+        <div style="display:flex;align-items:center;gap:24px;margin-bottom:20px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:200px;">
+            <h1 class="section-title" id="greeting">Welcome back.</h1>
+            <p class="section-sub" data-i18n="overview_sub">Here's your mental health overview.</p>
+          </div>
+          <img src="/images/patient.png" alt="Welcome" style="width:160px;height:140px;border-radius:20px;object-fit:cover;border:1px solid var(--border);box-shadow:var(--shadow);flex-shrink:0;" loading="lazy" />
+        </div>
         <div class="grid">
           <div class="card"><h3 data-i18n="ov_mood">Mood</h3><div id="ovMood"><p class="muted" data-i18n="ov_no_checkins">No check-ins yet.</p></div></div>
           <div class="card"><h3 data-i18n="ov_therapist">Therapist</h3><div id="ovTherapist"><p class="muted" data-i18n="ov_not_assigned">Not assigned yet.</p></div></div>
